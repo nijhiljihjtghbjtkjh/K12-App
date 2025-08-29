@@ -88,21 +88,6 @@ export default function Placeholder({ title }: { title: string }) {
           ))}
         </div>
 
-        {/* Second Student Section */}
-        <div className="flex items-center gap-4 mt-8 mb-6 bg-card p-4 rounded-lg border">
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=100"
-            alt="Student"
-            className="h-16 w-16 rounded-full object-cover"
-          />
-          <div className="flex-1">
-            <h2 className="text-lg font-semibold">NIRAJ KUMAR</h2>
-            <p className="text-sm text-muted-foreground">ID: 10247M4869</p>
-          </div>
-          <div className="text-right">
-            <div className="text-2xl font-bold">INR0.00</div>
-          </div>
-        </div>
 
         {/* Refund Policy Button */}
         <div className="text-center mt-8">
