@@ -15,7 +15,7 @@ export const feeData: FeeInstallment[] = [
     dues: 0,
   },
   {
-    id: "2", 
+    id: "2",
     installment: "MAY-JUN",
     fee: 4630,
     paid: 4630,
@@ -23,7 +23,7 @@ export const feeData: FeeInstallment[] = [
   },
   {
     id: "3",
-    installment: "JUL", 
+    installment: "JUL",
     fee: 2315,
     paid: 2315,
     dues: 0,

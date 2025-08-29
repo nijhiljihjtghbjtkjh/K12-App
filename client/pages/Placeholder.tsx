@@ -25,11 +25,19 @@ export default function Placeholder({ title }: { title: string }) {
               />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-semibold text-foreground">{item.subject}</h3>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">{item.date}</span>
+                  <h3 className="font-semibold text-foreground">
+                    {item.subject}
+                  </h3>
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">
+                    {item.date}
+                  </span>
                 </div>
-                <div className="text-sm text-muted-foreground mb-2">{item.teacher}</div>
-                <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">{item.content}</p>
+                <div className="text-sm text-muted-foreground mb-2">
+                  {item.teacher}
+                </div>
+                <p className="text-sm text-foreground leading-relaxed whitespace-pre-line">
+                  {item.content}
+                </p>
               </div>
               {item.hasDetails && (
                 <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-1" />
@@ -48,7 +56,10 @@ export default function Placeholder({ title }: { title: string }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {teachers.map((teacher) => (
-            <div key={teacher.id} className="relative rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+            <div
+              key={teacher.id}
+              className="relative rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800"
+            >
               <div className="aspect-square relative">
                 <img
                   src={teacher.image}
@@ -85,7 +96,9 @@ export default function Placeholder({ title }: { title: string }) {
           />
           <div className="flex-1">
             <h2 className="text-lg font-semibold">{studentFeeInfo.name}</h2>
-            <p className="text-sm text-muted-foreground">ID: {studentFeeInfo.id}</p>
+            <p className="text-sm text-muted-foreground">
+              ID: {studentFeeInfo.id}
+            </p>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold">INR0.00</div>
@@ -108,7 +121,10 @@ export default function Placeholder({ title }: { title: string }) {
               </div>
 
               {feeData.map((fee) => (
-                <div key={fee.id} className="grid grid-cols-5 gap-4 p-4 border-b last:border-b-0 hover:bg-accent/50 min-w-[600px]">
+                <div
+                  key={fee.id}
+                  className="grid grid-cols-5 gap-4 p-4 border-b last:border-b-0 hover:bg-accent/50 min-w-[600px]"
+                >
                   <div className="flex items-center gap-2">
                     <input type="checkbox" className="rounded" />
                     <span>{fee.installment}</span>
@@ -123,10 +139,12 @@ export default function Placeholder({ title }: { title: string }) {
           </div>
         </div>
 
-
         {/* Refund Policy Button */}
         <div className="text-center mt-8">
-          <Button variant="outline" className="text-red-500 border-red-200 hover:bg-red-50">
+          <Button
+            variant="outline"
+            className="text-red-500 border-red-200 hover:bg-red-50"
+          >
             Refund Policy
           </Button>
         </div>
@@ -138,10 +156,13 @@ export default function Placeholder({ title }: { title: string }) {
     <div className="rounded-lg border border-border bg-card p-6 text-center">
       <h1 className="text-xl font-semibold tracking-wide">{title}</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        This page is ready to be customized. Tell me what to show here and I will build it next.
+        This page is ready to be customized. Tell me what to show here and I
+        will build it next.
       </p>
       <div className="mt-6">
-        <Link className="text-brand hover:underline" to="/">Back to Dashboard</Link>
+        <Link className="text-brand hover:underline" to="/">
+          Back to Dashboard
+        </Link>
       </div>
     </div>
   );

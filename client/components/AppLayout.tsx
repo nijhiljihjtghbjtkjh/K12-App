@@ -1,6 +1,25 @@
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Bell, Menu, FileText, User, CalendarDays, ArrowLeft, RotateCcw } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import {
+  Bell,
+  Menu,
+  FileText,
+  User,
+  CalendarDays,
+  ArrowLeft,
+  RotateCcw,
+} from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -52,7 +71,10 @@ function DrawerNav({ onNavigate }: { onNavigate?: () => void }) {
             )
           }
         >
-          <span className="flex items-center gap-3"><Icon className="size-4 text-[#2B6CB0]" />{label}</span>
+          <span className="flex items-center gap-3">
+            <Icon className="size-4 text-[#2B6CB0]" />
+            {label}
+          </span>
         </NavLink>
       ))}
     </nav>
@@ -128,49 +150,91 @@ export default function AppLayout() {
               <>
                 <Sheet open={open} onOpenChange={setOpen}>
                   <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="Open Menu" onClick={() => setOpen(true)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Open Menu"
+                      onClick={() => setOpen(true)}
+                    >
                       <Menu className="size-5" />
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="left" className="w-[clamp(50vw,60vw,70vw)] min-w-[50vw] max-w-[70vw] bg-background text-foreground [&>button]:hidden [&>button]:opacity-0 [&>button]:pointer-events-none">
+                  <SheetContent
+                    side="left"
+                    className="w-[clamp(50vw,60vw,70vw)] min-w-[50vw] max-w-[70vw] bg-background text-foreground [&>button]:hidden [&>button]:opacity-0 [&>button]:pointer-events-none"
+                  >
                     <div className="flex h-full flex-col">
-                      <SheetTitle className="sr-only">Main navigation</SheetTitle>
+                      <SheetTitle className="sr-only">
+                        Main navigation
+                      </SheetTitle>
                       <div className="-mx-6 -mt-6 mb-0 bg-[#2B6CB0] p-5 text-white">
                         <div className="flex flex-col items-start text-left">
-                          <img src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
-                          <div className="mt-3 text-base font-semibold leading-tight">ABHIJEET RAO</div>
-                          <div className="text-xs opacity-90">Student ID: 10220E6147</div>
+                          <img
+                            src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=200"
+                            alt="Student"
+                            className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40"
+                          />
+                          <div className="mt-3 text-base font-semibold leading-tight">
+                            ABHIJEET RAO
+                          </div>
+                          <div className="text-xs opacity-90">
+                            Student ID: 10220E6147
+                          </div>
                         </div>
                       </div>
                       <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                         <DrawerNav onNavigate={() => setOpen(false)} />
                       </div>
-                      <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">Version: 1.0.43</div>
+                      <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">
+                        Version: 1.0.43
+                      </div>
                     </div>
                   </SheetContent>
                 </Sheet>
-                <Link to="/" className="font-semibold tracking-tight">K12App</Link>
+                <Link to="/" className="font-semibold tracking-tight">
+                  K12App
+                </Link>
               </>
             ) : (
               <>
-                <Button variant="ghost" size="icon" aria-label="Go Back" onClick={handleBack}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Go Back"
+                  onClick={handleBack}
+                >
                   <ArrowLeft className="size-5" />
                 </Button>
-                <h1 className="font-semibold tracking-tight text-lg">{currentPageTitle}</h1>
+                <h1 className="font-semibold tracking-tight text-lg">
+                  {currentPageTitle}
+                </h1>
               </>
             )}
           </div>
           <div className="flex items-center gap-2">
             {!isHomePage && (
-              <Button variant="ghost" size="icon" aria-label="Refresh" onClick={handleRefresh}>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Refresh"
+                onClick={handleRefresh}
+              >
                 <RotateCcw className="size-4" />
               </Button>
             )}
-            <Button asChild variant="ghost" size="icon" aria-label="Notifications" className="relative">
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              aria-label="Notifications"
+              className="relative"
+            >
               <Link to="/notifications" aria-label="Open notifications">
                 <Bell className="size-5" />
                 {unseenCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{unseenCount}</span>
+                  <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                    {unseenCount}
+                  </span>
                 )}
               </Link>
             </Button>
