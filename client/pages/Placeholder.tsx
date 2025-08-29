@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { homework } from "@/data/homework";
 import { feeData, studentFeeInfo } from "@/data/fees";
-import { ChevronRight } from "lucide-react";
+import { teachers } from "@/data/teachers";
+import { ChevronRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Placeholder({ title }: { title: string }) {
@@ -40,6 +41,36 @@ export default function Placeholder({ title }: { title: string }) {
     );
   }
 
+  if (title === "Subject Teachers") {
+    return (
+      <div className="mx-auto max-w-4xl">
+        <h1 className="mb-6 text-2xl font-semibold">Subject Teachers</h1>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {teachers.map((teacher) => (
+            <div key={teacher.id} className="relative rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+              <div className="aspect-square relative">
+                <img
+                  src={teacher.image}
+                  alt={teacher.name}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                  <h3 className="font-semibold text-sm mb-1">{teacher.name}</h3>
+                  <p className="text-xs text-gray-200">{teacher.subject}</p>
+                </div>
+                <button className="absolute top-4 right-4 p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors">
+                  <Star className="h-4 w-4 text-white" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (title === "School Fee") {
     return (
       <div className="mx-auto max-w-3xl">
@@ -63,29 +94,33 @@ export default function Placeholder({ title }: { title: string }) {
 
         {/* Fee Table */}
         <div className="bg-card rounded-lg border overflow-hidden">
-          <div className="grid grid-cols-5 gap-4 p-4 bg-muted/50 border-b font-medium">
-            <div className="flex items-center gap-2">
-              <input type="checkbox" className="rounded" />
-              <span>INSTALLMENT ↓</span>
-            </div>
-            <div className="text-center">FEE</div>
-            <div className="text-center">PAID</div>
-            <div className="text-center">DUES</div>
-            <div></div>
-          </div>
-
-          {feeData.map((fee) => (
-            <div key={fee.id} className="grid grid-cols-5 gap-4 p-4 border-b last:border-b-0 hover:bg-accent/50">
-              <div className="flex items-center gap-2">
-                <input type="checkbox" className="rounded" />
-                <span>{fee.installment}</span>
+          <div className="overflow-x-auto">
+            <div className="min-w-full">
+              <div className="grid grid-cols-5 gap-4 p-4 bg-muted/50 border-b font-medium min-w-[600px]">
+                <div className="flex items-center gap-2">
+                  <input type="checkbox" className="rounded" />
+                  <span>INSTALLMENT ↓</span>
+                </div>
+                <div className="text-center">FEE</div>
+                <div className="text-center">PAID</div>
+                <div className="text-center">DUES</div>
+                <div></div>
               </div>
-              <div className="text-center">{fee.fee}</div>
-              <div className="text-center">{fee.paid}</div>
-              <div className="text-center font-medium">{fee.dues}</div>
-              <div></div>
+
+              {feeData.map((fee) => (
+                <div key={fee.id} className="grid grid-cols-5 gap-4 p-4 border-b last:border-b-0 hover:bg-accent/50 min-w-[600px]">
+                  <div className="flex items-center gap-2">
+                    <input type="checkbox" className="rounded" />
+                    <span>{fee.installment}</span>
+                  </div>
+                  <div className="text-center">{fee.fee}</div>
+                  <div className="text-center">{fee.paid}</div>
+                  <div className="text-center font-medium">{fee.dues}</div>
+                  <div></div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
 
