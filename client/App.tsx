@@ -15,6 +15,7 @@ import Notifications from "./pages/Notifications";
 import Circulars from "./pages/Circulars";
 import CircularDetail from "./pages/CircularDetail";
 import { ThemeProvider } from "next-themes";
+import { NotificationProvider } from "@/contexts/NotificationContext";
 
 const queryClient = new QueryClient();
 
