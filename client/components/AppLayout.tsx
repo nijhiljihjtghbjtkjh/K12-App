@@ -112,7 +112,12 @@ export default function AppLayout() {
   }
 
   const handleBack = () => {
-    navigate(-1);
+    // Try to go back in history, fallback to home if no history
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      navigate("/");
+    }
   };
 
   const handleRefresh = () => {
