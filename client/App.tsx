@@ -14,6 +14,7 @@ import Placeholder from "./pages/Placeholder";
 import Notifications from "./pages/Notifications";
 import Circulars from "./pages/Circulars";
 import CircularDetail from "./pages/CircularDetail";
+import HomeworkDetail from "./pages/HomeworkDetail";
 import { ThemeProvider } from "next-themes";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 
@@ -35,6 +36,7 @@ const App = () => (
               <Route path="/circulars" element={<Circulars />} />
               <Route path="/circulars/:id" element={<CircularDetail />} />
               <Route path="/homework" element={<Placeholder title="Homework" />} />
+              <Route path="/homework/:id" element={<HomeworkDetail />} />
               <Route path="/k12-diary" element={<Placeholder title="K12-Diary" />} />
               <Route path="/discipline" element={<Placeholder title="Disciplinary Remarks" />} />
               <Route path="/attendance" element={<Placeholder title="Attendance" />} />
