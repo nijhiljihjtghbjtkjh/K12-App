@@ -25,7 +25,8 @@ const App = () => (
       <Toaster />
       <Sonner />
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <BrowserRouter>
+        <NotificationProvider>
+          <BrowserRouter>
           <Routes>
             <Route element={<AppLayout />}>
               <Route path="/" element={<Index />} />
@@ -61,7 +62,8 @@ const App = () => (
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </BrowserRouter>
+          </BrowserRouter>
+        </NotificationProvider>
       </ThemeProvider>
     </TooltipProvider>
   </QueryClientProvider>
