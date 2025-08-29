@@ -161,7 +161,7 @@ export default function AppLayout() {
           </div>
           <div className="flex items-center gap-2">
             {!isHomePage && (
-              <Button variant="ghost" size="icon" aria-label="Refresh">
+              <Button variant="ghost" size="icon" aria-label="Refresh" onClick={handleRefresh}>
                 <RotateCcw className="size-4" />
               </Button>
             )}
