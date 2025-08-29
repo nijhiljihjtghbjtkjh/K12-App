@@ -98,7 +98,18 @@ export default function AppLayout() {
   const navigate = useNavigate();
 
   const isHomePage = location.pathname === "/";
-  const currentPageTitle = pageTitles[location.pathname] || "K12App";
+
+  // Handle dynamic routes
+  let currentPageTitle = pageTitles[location.pathname];
+  if (!currentPageTitle) {
+    if (location.pathname.startsWith("/homework/")) {
+      currentPageTitle = "Homework";
+    } else if (location.pathname.startsWith("/circulars/")) {
+      currentPageTitle = "Circulars/Notice";
+    } else {
+      currentPageTitle = "K12App";
+    }
+  }
 
   const handleBack = () => {
     navigate(-1);
