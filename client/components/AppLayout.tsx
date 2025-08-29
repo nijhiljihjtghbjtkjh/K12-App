@@ -81,7 +81,7 @@ export default function AppLayout() {
                     <div className="text-xs opacity-90">Student ID: 10220E6147</div>
                     </div>
                   </div>
-                  <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5">
+                  <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     <DrawerNav onNavigate={() => setOpen(false)} />
                   </div>
                   <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">Version: 1.0.43</div>
