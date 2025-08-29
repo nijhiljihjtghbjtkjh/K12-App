@@ -1,5 +1,5 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
-import { Bell, Menu, FileText, User, CalendarDays } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Bell, Menu, FileText, User, CalendarDays, ArrowLeft, RotateCcw } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -59,47 +59,106 @@ function DrawerNav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+// Page title mapping
+const pageTitles: Record<string, string> = {
+  "/homework": "Homework",
+  "/k12-diary": "K12-Diary",
+  "/circulars": "Circulars/Notice",
+  "/discipline": "Disciplinary Remarks",
+  "/attendance": "Attendance",
+  "/fees": "School Fee",
+  "/receipt": "Download Receipt",
+  "/class-schedule": "Class Schedule",
+  "/exam-schedule": "Exam Schedule",
+  "/calendar": "Academic Calendar",
+  "/admit-card": "Admit Card",
+  "/report-card": "Report Card",
+  "/student-profile": "Student Profile",
+  "/e-content": "e-Content",
+  "/syllabus": "Syllabus",
+  "/gate-pass": "Gate Pass",
+  "/leave-record": "Leave Record",
+  "/online-classes": "Online Classes",
+  "/online-exam": "Online Exam",
+  "/notifications": "Notifications",
+  "/principals-desk": "Principal's Desk",
+  "/subject-teachers": "Subject Teachers",
+  "/school-family": "School Family",
+  "/settings": "Settings",
+  "/help": "Help",
+  "/privacy-policy": "Privacy Policy",
+  "/disclaimer": "Disclaimer",
+  "/logout": "Logout",
+};
+
 export default function AppLayout() {
   const [open, setOpen] = useState(false);
   const { unseenCount } = useNotifications();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHomePage = location.pathname === "/";
+  const currentPageTitle = pageTitles[location.pathname] || "K12App";
+
+  const handleBack = () => {
+    navigate(-1);
+  };
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="w-full border-b border-border bg-background">
         <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-3 sm:px-6">
-          <div className="flex items-center gap-2">
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open Menu" onClick={() => setOpen(true)}>
-                  <Menu className="size-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-[clamp(50vw,60vw,70vw)] min-w-[50vw] max-w-[70vw] bg-background text-foreground [&>button]:hidden [&>button]:opacity-0 [&>button]:pointer-events-none">
-                <div className="flex h-full flex-col">
-                  <SheetTitle className="sr-only">Main navigation</SheetTitle>
-                  <div className="-mx-6 -mt-6 mb-0 bg-[#2B6CB0] p-5 text-white">
-                    <div className="flex flex-col items-start text-left">
-                      <img src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
-                      <div className="mt-3 text-base font-semibold leading-tight">ABHIJEET RAO</div>
-                    <div className="text-xs opacity-90">Student ID: 10220E6147</div>
+          <div className="flex items-center gap-3">
+            {isHomePage ? (
+              <>
+                <Sheet open={open} onOpenChange={setOpen}>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Open Menu" onClick={() => setOpen(true)}>
+                      <Menu className="size-5" />
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left" className="w-[clamp(50vw,60vw,70vw)] min-w-[50vw] max-w-[70vw] bg-background text-foreground [&>button]:hidden [&>button]:opacity-0 [&>button]:pointer-events-none">
+                    <div className="flex h-full flex-col">
+                      <SheetTitle className="sr-only">Main navigation</SheetTitle>
+                      <div className="-mx-6 -mt-6 mb-0 bg-[#2B6CB0] p-5 text-white">
+                        <div className="flex flex-col items-start text-left">
+                          <img src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
+                          <div className="mt-3 text-base font-semibold leading-tight">ABHIJEET RAO</div>
+                          <div className="text-xs opacity-90">Student ID: 10220E6147</div>
+                        </div>
+                      </div>
+                      <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                        <DrawerNav onNavigate={() => setOpen(false)} />
+                      </div>
+                      <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">Version: 1.0.43</div>
                     </div>
-                  </div>
-                  <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                    <DrawerNav onNavigate={() => setOpen(false)} />
-                  </div>
-                  <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">Version: 1.0.43</div>
-                </div>
-              </SheetContent>
-            </Sheet>
-            <Link to="/" className="font-semibold tracking-tight">K12App</Link>
+                  </SheetContent>
+                </Sheet>
+                <Link to="/" className="font-semibold tracking-tight">K12App</Link>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" size="icon" aria-label="Go Back" onClick={handleBack}>
+                  <ArrowLeft className="size-5" />
+                </Button>
+                <h1 className="font-semibold tracking-tight text-lg">{currentPageTitle}</h1>
+              </>
+            )}
           </div>
-          <Button asChild variant="ghost" size="icon" aria-label="Notifications" className="relative">
-            <Link to="/notifications" aria-label="Open notifications">
-              <Bell className="size-5" />
-              {unseenCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{unseenCount}</span>
-              )}
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            {!isHomePage && (
+              <Button variant="ghost" size="icon" aria-label="Refresh">
+                <RotateCcw className="size-4" />
+              </Button>
+            )}
+            <Button asChild variant="ghost" size="icon" aria-label="Notifications" className="relative">
+              <Link to="/notifications" aria-label="Open notifications">
+                <Bell className="size-5" />
+                {unseenCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{unseenCount}</span>
+                )}
+              </Link>
+            </Button>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-screen-lg px-3 py-6 sm:px-6">
