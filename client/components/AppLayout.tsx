@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { useNotifications } from "@/contexts/NotificationContext";
 
 const navItems: { label: string; to: string; icon: React.ElementType }[] = [
   { label: "Homework", to: "/homework", icon: FileText },
@@ -60,6 +61,7 @@ function DrawerNav({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function AppLayout() {
   const [open, setOpen] = useState(false);
+  const { unseenCount } = useNotifications();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="w-full border-b border-border bg-background">
@@ -93,7 +95,9 @@ export default function AppLayout() {
           <Button asChild variant="ghost" size="icon" aria-label="Notifications" className="relative">
             <Link to="/notifications" aria-label="Open notifications">
               <Bell className="size-5" />
-              <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">24</span>
+              {unseenCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{unseenCount}</span>
+              )}
             </Link>
           </Button>
         </div>
