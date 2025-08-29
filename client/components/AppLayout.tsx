@@ -78,7 +78,7 @@ export default function AppLayout() {
                   <SheetTitle className="sr-only">Main navigation</SheetTitle>
                   <div className="-mx-6 -mt-6 mb-0 bg-[#2B6CB0] p-5 text-white">
                     <div className="flex flex-col items-start text-left">
-                      <img src="https://cdn.builder.io/api/v1/image/assets%2F143921f1af8a425fb2590ed4b35f9a59%2F9495cd48884843b99d4ea68e578a9109?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
+                      <img src="https://cdn.builder.io/api/v1/image/assets%2Fda7abc3321674c79b9af9ccbd12e77ec%2Faf1c670c6b9b4dd2b4cbec2104ce658b?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
                       <div className="mt-3 text-base font-semibold leading-tight">ABHIJEET RAO</div>
                     <div className="text-xs opacity-90">Student ID: 10220E6147</div>
                     </div>
