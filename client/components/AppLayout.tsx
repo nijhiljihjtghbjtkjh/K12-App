@@ -114,6 +114,10 @@ export default function AppLayout() {
   const handleBack = () => {
     navigate(-1);
   };
+
+  const handleRefresh = () => {
+    window.location.reload();
+  };
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="w-full border-b border-border bg-background">
