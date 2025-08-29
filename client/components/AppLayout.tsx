@@ -1,0 +1,106 @@
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { Bell, Menu, FileText, User, CalendarDays } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+
+const navItems: { label: string; to: string; icon: React.ElementType }[] = [
+  { label: "Homework", to: "/homework", icon: FileText },
+  { label: "K12-Diary", to: "/k12-diary", icon: FileText },
+  { label: "Circulars/Notice", to: "/circulars", icon: FileText },
+  { label: "Disciplinary Remarks", to: "/discipline", icon: FileText },
+  { label: "Attendance", to: "/attendance", icon: CalendarDays },
+  { label: "School Fee", to: "/fees", icon: FileText },
+  { label: "Download Receipt", to: "/receipt", icon: FileText },
+  { label: "Class Schedule", to: "/class-schedule", icon: CalendarDays },
+  { label: "Exam Schedule", to: "/exam-schedule", icon: FileText },
+  { label: "Academic Calendar", to: "/calendar", icon: CalendarDays },
+  { label: "Admit Card", to: "/admit-card", icon: FileText },
+  { label: "Report Card", to: "/report-card", icon: FileText },
+  { label: "Student Profile", to: "/student-profile", icon: User },
+  { label: "e-Content", to: "/e-content", icon: FileText },
+  { label: "Syllabus", to: "/syllabus", icon: FileText },
+  { label: "Gate Pass", to: "/gate-pass", icon: FileText },
+  { label: "Leave Record", to: "/leave-record", icon: CalendarDays },
+  { label: "Online Classes", to: "/online-classes", icon: FileText },
+  { label: "Online Exam", to: "/online-exam", icon: FileText },
+  { label: "Notifications", to: "/notifications", icon: FileText },
+  { label: "Principal's Desk", to: "/principals-desk", icon: FileText },
+  { label: "Subject Teachers", to: "/subject-teachers", icon: User },
+  { label: "School Family", to: "/school-family", icon: User },
+  { label: "Settings", to: "/settings", icon: FileText },
+  { label: "Help", to: "/help", icon: FileText },
+  { label: "Privacy Policy", to: "/privacy-policy", icon: FileText },
+  { label: "Disclaimer", to: "/disclaimer", icon: FileText },
+  { label: "Logout", to: "/logout", icon: FileText },
+];
+
+function DrawerNav({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <nav className="flex flex-col gap-1 overflow-y-auto pr-1 px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      {navItems.map(({ to, label, icon: Icon }) => (
+        <NavLink
+          key={to}
+          to={to}
+          onClick={onNavigate}
+          className={({ isActive }) =>
+            cn(
+              "flex items-center justify-between rounded-md py-2 px-0 text-sm text-foreground/90 hover:bg-accent hover:text-accent-foreground",
+              isActive && "bg-accent text-accent-foreground",
+            )
+          }
+        >
+          <span className="flex items-center gap-3"><Icon className="size-4 text-[#2B6CB0]" />{label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+export default function AppLayout() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+        <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-3 sm:px-6">
+          <div className="flex items-center gap-2">
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="Open Menu" onClick={() => setOpen(true)}>
+                  <Menu className="size-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[clamp(50vw,60vw,70vw)] min-w-[50vw] max-w-[70vw] bg-background text-foreground [&>button]:hidden [&>button]:opacity-0 [&>button]:pointer-events-none">
+                <div className="flex h-full flex-col">
+                  <SheetTitle className="sr-only">Main navigation</SheetTitle>
+                  <div className="-mx-6 -mt-6 mb-0 bg-[#2B6CB0] p-5 text-white">
+                    <div className="flex flex-col items-start text-left">
+                      <img src="https://cdn.builder.io/api/v1/image/assets%2F143921f1af8a425fb2590ed4b35f9a59%2F9495cd48884843b99d4ea68e578a9109?format=webp&width=200" alt="Student" className="h-14 w-14 rounded-full object-cover shadow-md ring-2 ring-white/40" />
+                      <div className="mt-3 text-base font-semibold leading-tight">ABHIJEET RAO</div>
+                    <div className="text-xs opacity-90">Student ID: 10220E6147</div>
+                    </div>
+                  </div>
+                  <div className="flex-1 overflow-y-auto pt-4 -mx-6 px-5">
+                    <DrawerNav onNavigate={() => setOpen(false)} />
+                  </div>
+                  <div className="mt-auto border-t px-3 py-2 text-xs text-muted-foreground">Version: 1.0.43</div>
+                </div>
+              </SheetContent>
+            </Sheet>
+            <Link to="/" className="font-semibold tracking-tight">K12App</Link>
+          </div>
+          <Button asChild variant="ghost" size="icon" aria-label="Notifications" className="relative">
+            <Link to="/notifications" aria-label="Open notifications">
+              <Bell className="size-5" />
+              <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">24</span>
+            </Link>
+          </Button>
+        </div>
+      </header>
+      <main className="mx-auto max-w-screen-lg px-3 py-6 sm:px-6">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
