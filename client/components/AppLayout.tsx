@@ -62,7 +62,7 @@ export default function AppLayout() {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <header className="w-full border-b border-border bg-background">
         <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-3 sm:px-6">
           <div className="flex items-center gap-2">
             <Sheet open={open} onOpenChange={setOpen}>
