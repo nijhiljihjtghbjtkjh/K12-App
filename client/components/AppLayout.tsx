@@ -112,12 +112,8 @@ export default function AppLayout() {
   }
 
   const handleBack = () => {
-    // Try to go back in history, fallback to home if no history
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      navigate("/");
-    }
+    // Always navigate to main page
+    navigate("/");
   };
 
   const handleRefresh = () => {
