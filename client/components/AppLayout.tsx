@@ -46,7 +46,7 @@ function DrawerNav({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              "flex items-center justify-between rounded-md py-2 px-0 text-sm text-foreground/90 hover:bg-accent hover:text-accent-foreground",
+              "flex items-center justify-between rounded-md py-2 px-0 text-base text-foreground/90 hover:bg-accent hover:text-accent-foreground",
               isActive && "bg-accent text-accent-foreground",
             )
           }
